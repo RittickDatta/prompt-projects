@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress Graph — Fitness Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>Fitness Tracker</a>
+      <nav aria-label="Fitness Tracker">
+        <a href="./index.html">BMI calculator</a>
+        <a href="./progress.html">Track your progress</a>
+        <a href="./graph.html" aria-current="page">Progress Graph</a>
+      </nav>
+      <button class="theme-toggle" type="button" role="switch" aria-label="Dark mode" aria-checked="false">
+        <span class="theme-tooltip" aria-hidden="true">Light mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell progress-page">
+    <header class="progress-hero">
+      <div><h1>Progress <em>Graph.</em></h1><p>See how many habits you checked off each day.</p></div>
+    </header>
+    <p class="notice" id="storage-notice" role="status" hidden></p>
+    <section class="panel" aria-labelledby="graph-title">
+      <h2 id="graph-title">21-day habit checks</h2>
+      <div class="chart" id="progress-graph">
+        <p class="chart-label">Checks</p>
+        <div class="chart-ticks" aria-hidden="true"><span>3</span><span>2</span><span>1</span><span>0</span></div>
+        <ol class="chart-bars" id="chart-bars" aria-label="Number of checks by day"></ol>
+        <div class="chart-days" id="chart-days" aria-hidden="true"></div>
+        <p class="chart-axis">Day</p>
+      </div>
+      <p class="hint" id="graph-empty" hidden>Check off a habit in <a href="./progress.html">Track your progress</a> to see your first result.</p>
+    </section>
+  </main>
+</body>
+</html>

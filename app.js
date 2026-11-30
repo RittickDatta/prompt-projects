@@ -6,6 +6,12 @@
   const THEME_KEY = "prompt-projects.theme.v1";
   const PALETTE_KEY = "prompt-projects.palette.v2";
   const knownProjects = {
+    "fitness-tracker": {
+      name: "Fitness Tracker",
+      category: "Health & Fitness",
+      summary: "Calculate BMI and estimate calorie needs, then log three daily habits for 21 days.",
+      benefit: "Track food, exercise, and sleep in a simple calendar."
+    },
     "brainstorm-app": {
       name: "Brainstorm",
       category: "Productivity",

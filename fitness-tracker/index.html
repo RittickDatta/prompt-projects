@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate your BMI, estimate your calorie needs, and build consistent habits with a 21-day tracker.">
+  <title>Fitness Tracker — BMI and habit tracking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>Fitness Tracker</a>
+      <nav aria-label="Fitness Tracker">
+        <a href="./index.html" aria-current="page">BMI calculator</a>
+        <a href="./progress.html">Track your progress</a>
+        <a href="./graph.html">Progress Graph</a>
+      </nav>
+      <button class="theme-toggle" type="button" role="switch" aria-label="Dark mode" aria-checked="false">
+        <span class="theme-tooltip" aria-hidden="true">Light mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell calculator-page">
+    <section class="hero">
+      <div>
+        <h1>Calculate<br> your <em>BMI.</em></h1>
+        <p>Start where you are. Get a baseline for your fitness goals, then build habits one day at a time.</p>
+      </div>
+      <a class="hero-link" href="./progress.html">Track your progress</a>
+    </section>
+
+    <section class="panel" aria-labelledby="calculator-title">
+      <h2 id="calculator-title">Enter your details</h2>
+      <form id="calculator">
+        <div class="fields">
+          <label>Height <span>(cm)</span><input name="height" type="number" inputmode="decimal" min="1" step="any" required placeholder="175"></label>
+          <label>Current weight <span>(kg)</span><input name="weight" type="number" inputmode="decimal" min="1" step="any" required placeholder="75"></label>
+          <label>Age <span>(20+)</span><input name="age" type="number" inputmode="numeric" min="20" step="1" required placeholder="30"></label>
+          <label>Sex for calorie estimate
+            <select name="sex" required>
+              <option value="">Select</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+            </select>
+          </label>
+          <label class="full">Activity level
+            <select name="activity" required>
+              <option value="">Select your usual activity level</option>
+              <option value="sedentary">Mostly sedentary</option>
+              <option value="light">Lightly active</option>
+              <option value="moderate">Moderately active</option>
+              <option value="very">Very active</option>
+              <option value="extra">Highly active</option>
+            </select>
+          </label>
+          <label>Target weight <span>(kg)</span><input name="target" type="number" inputmode="decimal" min="1" step="any" required placeholder="70"></label>
+          <label>Daily calorie deficit <span>(kcal)</span><input name="deficit" type="number" inputmode="numeric" min="0" step="1" required placeholder="0"></label>
+        </div>
+        <p class="hint">Enter 0 for a maintenance estimate without a deficit.</p>
+        <div class="calculator-actions">
+          <button class="primary" type="submit">Calculate BMI and calories</button>
+          <button class="reset-button" type="reset">Reset</button>
+        </div>
+      </form>
+      <p class="notice" id="storage-notice" role="status" hidden></p>
+      <section class="results" id="results" aria-live="polite" hidden>
+        <h2>Your estimates</h2>
+        <dl class="metrics">
+          <div>
+            <dt>Current BMI</dt>
+            <dd class="bmi-result"><span id="bmi-result"></span><span class="bmi-category" id="bmi-category"></span></dd>
+          </div>
+          <div><dt>Maintenance today</dt><dd id="current-result"></dd></div>
+          <div><dt>Intake with your deficit</dt><dd id="deficit-result"></dd></div>
+          <div><dt>Maintenance at target weight</dt><dd id="target-result"></dd></div>
+        </dl>
+        <p class="notice" id="calculation-notice" hidden></p>
+        <p class="hint">BMI is an adult screening measure. Calorie estimates use the Mifflin–St Jeor equation and assume the same activity level at your target weight.</p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
