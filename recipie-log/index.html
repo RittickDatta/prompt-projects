@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipie Log</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('recipie-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="pdf.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="shell top-inner">
+    <a class="brand" href="./"><span>Recipe Notes</span><span class="kitchen-accent kitchen-mitts" aria-hidden="true"></span></a>
+    <div class="header-controls">
+    <button id="theme" class="theme" type="button" role="switch" aria-checked="true" aria-label="Dark mode">
+      <span class="theme-track" aria-hidden="true">
+        <span class="theme-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></span>
+        <span class="theme-icon"><svg viewBox="0 0 24 24"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z"/></svg></span>
+      </span>
+    </button>
+    <button id="burner-sound" class="sound-toggle" type="button" aria-label="Cooking sound" aria-pressed="false" title="Cooking sound">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3z"/>
+        <path class="sound-on" d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/>
+        <path class="sound-off" d="m16 10 5 5m0-5-5 5"/>
+      </svg>
+    </button>
+    </div>
+  </div></header>
+  <audio id="burner-audio" src="mellow-pan-fry.wav" preload="none" loop></audio>
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR RECIPE COLLECTION</p>
+        <h1 id="hero-title">Save recipes.<br><em>Share them.</em></h1>
+        <p>Export one recipe or a whole collection as a PDF to share with friends and family. Your recipes stay saved in this browser on your device.</p>
+        <div class="hero-actions">
+          <button class="primary" id="add" type="button"><span aria-hidden="true">＋</span> Add recipe</button>
+          <span class="kitchen-accent kitchen-board" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="stove-scene">
+          <img class="hero-image" src="stove-hero.png" alt="A clay skillet and wooden spoon over a lit stovetop burner">
+          <div class="stove-steam" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="stove-flames" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="collection" aria-labelledby="collection-title">
+      <div class="collection-head">
+        <div>
+          <div class="collection-title">
+            <h2 id="collection-title">Your recipes</h2>
+            <span class="kitchen-accent kitchen-plate" aria-hidden="true"></span>
+          </div>
+          <p id="count"></p>
+        </div>
+        <div class="collection-controls">
+          <button class="secondary" id="filter-layout" type="button" aria-controls="recipe-filters" aria-pressed="false"><span class="filter-label-mobile">Stack filters</span><span class="filter-label-desktop">Filters on left</span></button>
+          <div id="recipe-layout" class="layout-toggle" role="group" aria-label="Recipe layout">
+            <button type="button" data-layout="list" aria-controls="recipes" aria-pressed="false">List</button>
+            <button type="button" data-layout="grid" aria-controls="recipes" aria-pressed="true">Grid</button>
+          </div>
+          <button class="secondary" id="export" type="button" hidden disabled><span aria-hidden="true">⇩</span> Export PDF</button>
+        </div>
+      </div>
+      <div id="recipe-browser" class="recipe-browser">
+        <div id="recipe-filters" class="recipe-filters" role="group" aria-label="Search and filter recipes">
+          <label class="recipe-search">Search recipes<input id="recipe-search" type="search" placeholder="Title or description"></label>
+          <label>Recipe type<select id="filter-type"><option value="">All types</option></select></label>
+          <label>Sweetness<select id="filter-sweetness"><option value="">Any sweetness</option></select></label>
+          <label>Spice level<select id="filter-spice"><option value="">Any spice level</option></select></label>
+          <label>Cooking time<select id="filter-time"><option value="">Any time</option><option value="30">30 min or less</option><option value="60">60 min or less</option></select></label>
+          <button id="clear-filters" class="secondary" type="button" hidden>Clear filters</button>
+        </div>
+        <div class="recipe-results">
+          <div id="selection-bar" class="selection" hidden><label><input type="checkbox" id="select-all"> <span id="select-all-label">Select all</span></label><span id="selected-count"></span></div>
+          <ul id="recipes" class="recipes" data-layout="grid"></ul>
+          <nav id="recipe-pagination" class="recipe-pagination" aria-label="Recipe pages" hidden>
+            <button class="secondary" id="previous-page" type="button" aria-controls="recipes">Previous</button>
+            <span id="recipe-page" aria-live="polite"></span>
+            <button class="secondary" id="next-page" type="button" aria-controls="recipes">Next</button>
+          </nav>
+          <div class="empty" id="empty"><h3>Your cookbook is empty</h3><p>Add a recipe you'll want to cook again.</p></div>
+          <div class="empty" id="no-matches" hidden><h3>No matching recipes</h3><p>Try different search terms or clear the filters.</p></div>
+          <p id="status" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="recipe-form">
+      <div class="dialog-head"><h2 id="editor-title"></h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
+      <p class="muted">Title, ingredients, and steps are required.</p>
+      <label>Title <input name="title" required maxlength="120"></label>
+      <label>Description <textarea name="description" rows="2"></textarea></label>
+      <div class="fields">
+        <label>Recipe type<select name="type"><option value="">Choose a type</option><option>Vegetarian</option><option>Non-vegetarian</option><option>Vegan</option><option>Other</option></select></label>
+        <label>Cooking time (minutes)<input name="time" type="number" min="1"></label>
+        <label>Calories per serving<input name="calories" type="number" min="0"></label>
+        <label>Servings<input name="servings" type="number" min="1"></label>
+        <label>Spice level<select name="spice"><option value="">Choose a level</option><option>Mild</option><option>Medium</option><option>Hot</option><option>Extra hot</option></select></label>
+        <label>Sweetness<select name="sweetness"><option value="">Choose a level</option><option>Light</option><option>Moderate</option><option>Very sweet</option></select></label>
+      </div>
+      <label>Ingredients <textarea name="ingredients" rows="4" placeholder="One ingredient per line" required></textarea></label>
+      <label>Steps <textarea name="steps" rows="5" placeholder="One step per line" required></textarea></label>
+      <p id="form-error" role="alert"></p>
+      <div class="dialog-actions"><button class="secondary" type="button" data-close>Cancel</button><button class="primary" type="submit">Save recipe</button></div>
+    </form>
+  </dialog>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-head"><h2 id="detail-title"></h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
+    <div id="detail-content"></div>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <form method="dialog">
+      <div class="dialog-head"><h2 id="delete-title">Delete recipe?</h2><button class="close" data-close type="button" aria-label="Close">×</button></div>
+      <p id="delete-copy"></p>
+      <div class="dialog-actions"><button class="secondary" value="cancel" autofocus>Cancel</button><button class="danger" value="delete">Delete recipe</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
+
+
