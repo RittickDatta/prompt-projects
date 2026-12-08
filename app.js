@@ -29,6 +29,13 @@
       category: "Productivity",
       summary: "Create checklists, add small reminders, and check off each step as you go.",
       benefit: "A friendly way to keep routines and multi-step plans feeling manageable."
+    },
+    "recipie-log": {
+      name: "Recipie Log",
+      category: "Utility",
+      summary: "Save recipes on your device and share them as PDFs with friends and family.",
+      benefit: "Build a personal cookbook and export one recipe or several at once.",
+      previewImage: "./recipie-log/stove-hero.png"
     }
   };
   const fallbackProjects = Object.entries(knownProjects).map(([folder, details]) => ({ folder, ...details }));
@@ -125,7 +132,7 @@
           benefit: preset ? preset.benefit : "A straightforward helper for keeping everyday plans moving, one step at a time.",
           href: `./${encodeURIComponent(folder)}/index.html`,
           previewMode: Boolean(preset),
-          previewImage: previewFile ? `./${encodeURIComponent(folder)}/${encodeURIComponent(previewFile)}` : ""
+          previewImage: preset?.previewImage || (previewFile ? `./${encodeURIComponent(folder)}/${encodeURIComponent(previewFile)}` : "")
         };
       }));
 
@@ -143,7 +150,7 @@
         ...project,
         href: `./${project.folder}/index.html`,
         previewMode: true,
-        previewImage: ""
+        previewImage: project.previewImage || ""
       }));
       render();
       elements.note.textContent = "Couldn't refresh project folders just now. Here's the latest local project list; try again when you're connected.";
@@ -163,7 +170,7 @@
         : `<div class="preview-placeholder" aria-hidden="true"><div class="placeholder-sheet"><span class="placeholder-heading"></span><span class="placeholder-line"></span><span class="placeholder-line short"></span><span class="placeholder-check"><i>✓</i><b></b></span><span class="placeholder-check"><i></i><b></b></span><span class="placeholder-check"><i></i><b></b></span></div><span class="placeholder-spark">✦</span></div>`;
     return `<article class="project-card">
       <a class="project-preview-link" href="${escapeHtml(project.href)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(project.name)} preview in a new tab">
-        <div class="project-preview">
+        <div class="project-preview" data-project="${escapeHtml(project.folder)}">
           <div class="preview-browser-bar" aria-hidden="true"><span></span><span></span><span></span><i>${escapeHtml(project.folder)}</i></div>
           ${preview}
           <span class="project-preview-badge">A LITTLE PREVIEW</span>
